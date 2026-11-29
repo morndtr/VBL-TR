@@ -1,1 +1,678 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Volleyball Legends 2v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Yapı: sayfa sayfa (hash ile gezinme). Masaüstünde üstte yüzen cam menü, telefonda altta iOS tarzı cam sekme çubuğu.
+   Arka plan: koyu lacivert zemin, logodaki ateş turuncusu parıltı ve silik voleybol sahası çizgileri. */
+:root{
+  --bg:#090b12; --fg:#f4efe4; --muted:#a4a8b8;
+  --glass:rgba(255,255,255,.065); --glass-2:rgba(255,255,255,.12);
+  --stroke:rgba(255,255,255,.15); --hi:rgba(255,255,255,.24); --lo:rgba(0,0,0,.4);
+  --shadow:rgba(0,0,0,.5); --line:rgba(255,255,255,.24);
+  --accent:#ffb21a; --accent2:#ff6a2b; --soft:rgba(255,178,26,.15);
+  --btn-bg:#ffb21a; --btn-fg:#1a1100; --good:#62e3a4;
+  --glow1:rgba(255,128,24,.30); --glow2:rgba(46,92,205,.30); --court:rgba(255,255,255,.09);
+  --disp:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:Barlow,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1ebe0; --fg:#17161b; --muted:#5a5c69;
+    --glass:rgba(255,255,255,.58); --glass-2:rgba(255,255,255,.85);
+    --stroke:rgba(255,255,255,.95); --hi:#ffffff; --lo:rgba(60,40,10,.12);
+    --shadow:rgba(80,50,10,.18); --line:rgba(40,30,15,.26);
+    --accent:#b05a00; --accent2:#cf3b05; --soft:rgba(176,90,0,.13);
+    --good:#0b7a52;
+    --glow1:rgba(255,150,40,.42); --glow2:rgba(90,140,230,.26); --court:rgba(40,30,10,.12);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1ebe0; --fg:#17161b; --muted:#5a5c69;
+  --glass:rgba(255,255,255,.58); --glass-2:rgba(255,255,255,.85);
+  --stroke:rgba(255,255,255,.95); --hi:#ffffff; --lo:rgba(60,40,10,.12);
+  --shadow:rgba(80,50,10,.18); --line:rgba(40,30,15,.26);
+  --accent:#b05a00; --accent2:#cf3b05; --soft:rgba(176,90,0,.13);
+  --good:#0b7a52;
+  --glow1:rgba(255,150,40,.42); --glow2:rgba(90,140,230,.26); --court:rgba(40,30,10,.12);
+  color-scheme:light;
+}
 
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding-block:12px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--bg);color:var(--fg);
+  font:16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 55% at 30% -8%,var(--glow1),transparent 70%),
+    radial-gradient(60% 50% at 105% 105%,var(--glow2),transparent 70%),
+    var(--bg);
+}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.bg svg *{fill:none;stroke:var(--court);stroke-width:3}
+.page{position:relative;z-index:1}
+
+/* canvas arka plan: süzülen ışık zerreleri + grain + vinyet */
+.bg .fx{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.bg .grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 95% at 50% 30%,transparent 44%,rgba(0,0,0,.5))}
+.bg svg{opacity:.75}
+.bg svg .net{stroke-dasharray:2 10}
+:root[data-theme="light"] .bg::after{background:radial-gradient(130% 95% at 50% 30%,transparent 46%,rgba(80,50,10,.14))}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .bg::after{background:radial-gradient(130% 95% at 50% 30%,transparent 46%,rgba(80,50,10,.14))}}
+@media (prefers-reduced-motion:reduce){.bg .fx{display:none}}
+
+/* discord */
+.btn svg{width:19px;height:19px;flex:none;margin-right:9px;fill:currentColor}
+.btn.discord{background:#5865F2;color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(88,101,242,.38)}
+.btn.discord:hover{filter:brightness(1.1)}
+.navdisc{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 16px;border-radius:999px;background:#5865F2;color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 20px rgba(88,101,242,.35)}
+.navdisc svg{width:18px;height:18px;fill:currentColor}
+.navdisc:hover{filter:brightness(1.1)}
+@media (max-width:760px){.navdisc{margin-left:auto;font-size:13px;padding:8px 13px;gap:6px}}
+.disc-link{color:var(--accent);font-weight:600;text-decoration:none}
+.disc-link:hover{text-decoration:underline}
+
+.glass{
+  position:relative;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);
+  backdrop-filter:blur(20px) saturate(1.7);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  box-shadow:0 10px 30px var(--shadow),inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%);opacity:.6}
+.glass>*{position:relative}
+
+/* menü */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:7px 8px 7px 16px;border-radius:999px}
+.nav .mark{display:flex;align-items:center;text-decoration:none}
+.nav .mark img{height:34px;width:auto;display:block}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{padding:8px 15px;border-radius:999px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.links a:hover{color:var(--fg);background:var(--glass-2)}
+.links a[aria-current="page"],.tabs a[aria-current="page"]{color:var(--btn-fg);background:var(--btn-bg)}
+.tabs{display:none}
+
+.wrap{max-width:1120px;margin:0 auto}
+.view{padding-block:34px 24px;animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1.pt{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,7vw,4rem);line-height:.95;letter-spacing:.01em;margin:0 0 10px}
+.sub{margin:0 0 26px;color:var(--muted);max-width:40em;font-size:1.04rem}
+h2.st{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:1.3rem;margin:0 0 12px}
+
+/* ana sayfa */
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding-block:28px 26px}
+.logo{display:block;width:min(100%,560px);height:auto;margin-left:-6px}
+.tag{font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem;color:var(--accent);margin:6px 0 8px}
+.lead{margin:0 0 22px;color:var(--muted);font-size:1.08rem;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:.07em;text-transform:uppercase;background:var(--glass-2);border:1px solid var(--stroke);color:var(--fg)}
+.btn.primary{background:var(--btn-bg);color:var(--btn-fg);border-color:transparent}
+.btn:hover{filter:brightness(1.08)}
+
+.score{padding:24px 24px 26px}
+.score .lbl{margin:0 0 16px;font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--muted)}
+.sb{display:grid;gap:8px}
+.side{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,4.4vw,2.35rem);line-height:1.05;overflow-wrap:anywhere}
+.vsm{display:flex;align-items:center;gap:12px;color:var(--accent);font-family:var(--disp);font-weight:700;letter-spacing:.2em;font-size:.95rem}
+.vsm::before,.vsm::after{content:"";flex:1;height:1px;background:var(--line)}
+.score .when{margin:16px 0 12px;color:var(--muted);font-weight:500}
+.count{display:inline-block;font-variant-numeric:tabular-nums;font-family:var(--disp);font-weight:700;letter-spacing:.04em;font-size:1.35rem;padding:6px 16px;border-radius:12px;background:var(--soft);color:var(--accent)}
+.count.live{background:rgba(255,106,43,.18);color:var(--accent2)}
+.count.off{font-size:1.05rem;background:var(--glass-2);color:var(--muted)}
+
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.stg{padding:16px 18px;border-left:1px solid var(--lo)}
+.stg:first-child{border-left:0}
+.stg b{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:1.12rem}
+.stg span{font-size:.88rem;color:var(--muted)}
+.stg.on b{color:var(--accent)}
+.stg.on span::after{content:" · şu an";color:var(--accent);font-weight:600}
+
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.panel{padding:22px 22px 12px}
+.up{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--lo);align-items:baseline}
+.up .w{font-family:var(--disp);font-weight:700;font-size:1.05rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.up .w.none{color:var(--muted);font-weight:600;font-size:.92rem}
+.up .v{font-weight:600;overflow-wrap:anywhere}
+.up .v i{font-style:normal;color:var(--muted);font-weight:500;padding:0 6px}
+.news{list-style:none;margin:0;padding:0}
+.news li{padding:12px 0;border-top:1px solid var(--lo);color:var(--muted)}
+.news b{color:var(--fg);font-weight:600}
+
+/* fikstür */
+.bracket-scroll{overflow-x:auto;padding:6px 4px 20px;margin-inline:-4px;scrollbar-width:thin}
+.bracket{display:flex;gap:40px;min-width:max-content}
+.round{width:240px;display:flex;flex-direction:column}
+.round h3{margin:0 0 6px;padding:0 4px;display:flex;justify-content:space-between;font-family:var(--disp);font-weight:700;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase}
+.round h3 span{color:var(--accent)}
+.slots{flex:1;display:flex;flex-direction:column}
+.slot{flex:1;min-height:108px;display:flex;align-items:center;padding-block:6px;position:relative}
+.slot .m{width:100%}
+.slot::after{content:"";position:absolute;right:-20px;top:50%;width:20px;height:1px;background:var(--line)}
+.slot.top::before{content:"";position:absolute;right:-20px;top:50%;bottom:0;width:1px;background:var(--line)}
+.slot.bot::before{content:"";position:absolute;right:-20px;top:0;bottom:50%;width:1px;background:var(--line)}
+.round.final .slot::after{display:none}
+.round:not(:first-child) .slot .m::after{content:"";position:absolute;left:-21px;top:50%;width:20px;height:1px;background:var(--line)}
+.m{border-radius:16px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px 5px;font-family:var(--disp);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.92rem;color:var(--muted)}
+.mh em{font-style:normal;color:var(--accent);letter-spacing:.04em}
+.mh em.pp{color:var(--accent2)}
+.t{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;font-weight:600;border-top:1px solid var(--lo);min-height:38px}
+.t span{min-width:0;overflow-wrap:anywhere}
+.t.tbd{color:var(--muted);font-weight:500;font-style:italic;font-size:.93rem}
+.t.win{color:var(--good)}
+.t.win::after{content:"kazandı";font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.m.fin{box-shadow:0 12px 36px var(--shadow),0 0 0 1.5px var(--accent),inset 0 1px 0 var(--hi)}
+.m.fin .mh{color:var(--accent)}
+
+/* program */
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.day{padding:20px 20px 10px}
+.day h3{margin:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.55rem;letter-spacing:.02em}
+.day .ds{margin:0 0 8px;color:var(--accent);font-weight:600;font-size:.92rem}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--lo)}
+.row .tm{font-family:var(--disp);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.row .tm.none{font-family:var(--body);font-weight:500;font-size:.82rem;color:var(--muted);line-height:1.3}
+.row .vs{font-weight:600;overflow-wrap:anywhere}
+.row .vs small{display:block;font-family:var(--disp);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-size:.85rem}
+.row .vs i{font-style:normal;color:var(--muted);font-weight:500;padding:0 5px}
+.flag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(255,106,43,.16);color:var(--accent2);font-size:.8rem;font-weight:700}
+.note{margin-top:16px;padding:18px 22px}
+.note p{margin:0;color:var(--muted)}
+.note b{color:var(--fg)}
+
+/* kurallar */
+.rulebook{padding:6px 26px}
+.rg{padding-block:18px 6px}
+.rg>h2{margin:0 0 2px;font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--accent)}
+.rl{display:grid;grid-template-columns:clamp(30px,4vw,44px) minmax(150px,230px) minmax(0,1fr);gap:8px 18px;padding:16px 0;border-top:1px solid var(--lo);align-items:baseline}
+.rl>*{min-width:0}
+.rl p{overflow-wrap:anywhere}
+.rg>h2+.rl{border-top:0}
+.rl .no{font-family:var(--disp);font-weight:800;font-size:1.8rem;color:var(--muted);line-height:1}
+.rl h3{margin:0;font-family:var(--disp);font-weight:700;font-size:1.3rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+.rl p{margin:0;color:var(--muted)}
+.rl p+p{margin-top:6px}
+.rl b{color:var(--fg);font-weight:600}
+
+/* karakterler */
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ch{padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.ch .ic{aspect-ratio:1/1;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:var(--soft);border:1px solid var(--lo)}
+.ch .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ch .ic b{font-family:var(--disp);font-weight:800;font-size:4.6rem;line-height:1;color:var(--accent);opacity:.85}
+.ch h3{margin:0;font-family:var(--disp);font-weight:800;font-size:1.55rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.ch small{display:block;font-family:var(--disp);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+.ch .no{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(255,106,43,.16);color:var(--accent2);font-size:.8rem;font-weight:700}
+.warnbar{margin-top:16px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start}
+.warnbar svg{flex:none;width:24px;height:24px;stroke:var(--accent2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.warnbar p{margin:0;color:var(--muted)}
+.warnbar b{color:var(--fg);font-weight:600}
+
+/* ödüller */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.pz{padding:26px 24px 24px}
+.pz .n{font-family:var(--disp);font-weight:800;font-size:5rem;line-height:.9;margin-bottom:10px}
+.pz h3{margin:0 0 4px;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.5rem;letter-spacing:.03em}
+.pz p{margin:0;color:var(--muted)}
+.p1{order:2;padding-block:44px 38px;box-shadow:0 14px 40px var(--shadow),0 0 0 1.5px var(--accent),inset 0 1px 0 var(--hi)}
+.p1 .n{color:var(--accent);font-size:7rem}
+.p2{order:1}.p2 .n{color:var(--fg);opacity:.75}
+.p3{order:3}.p3 .n{color:var(--accent2);opacity:.85}
+
+footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+
+@media (max-width:900px){
+  .home{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:12px}
+  .days{grid-template-columns:minmax(0,1fr)}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols2{grid-template-columns:minmax(0,1fr)}
+  .rl{grid-template-columns:34px minmax(0,1fr);gap:6px 12px}
+  .rl>p,.rl>div{grid-column:2;min-width:0}
+  .rl h3,.rl p{overflow-wrap:anywhere}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .nav{position:static;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+  .nav::before{display:none}
+  .links{display:none}
+  .nav .mark img{height:38px}
+  .tabs{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+    position:fixed;z-index:55;
+    left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    padding:6px;border-radius:26px;
+  }
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:20px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.01em}
+  .tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stg:nth-child(3){border-left:0}
+  .stg:nth-child(n+3){border-top:1px solid var(--lo)}
+  .podium{grid-template-columns:minmax(0,1fr)}
+  .p1{order:1;padding-block:28px 26px}.p2{order:2}.p3{order:3}
+  .p1 .n{font-size:5.4rem}
+  .rulebook{padding:4px 18px}
+}
+@media (max-width:420px){
+  .roster{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .ch .ic b{font-size:3.6rem}
+}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+</style>
+
+<div class="bg" aria-hidden="true">
+  <canvas class="fx"></canvas>
+  <svg viewBox="0 0 1800 900" preserveAspectRatio="xMidYMid slice">
+    <rect x="120" y="110" width="1560" height="680"/>
+    <path d="M900 110V790"/>
+    <path class="net" d="M120 450h1560"/>
+    <circle cx="900" cy="450" r="70"/>
+  </svg>
+  <div class="grain"></div>
+</div>
+
+<div class="page">
+  <header class="nav glass">
+    <a class="mark" href="#ana" aria-label="Ana sayfa"><img src="logo.png" alt="Volleyball Legends"></a>
+    <nav class="links" aria-label="Sayfalar">
+      <a href="#ana" data-link="ana">Ana sayfa</a>
+      <a href="#fikstur" data-link="fikstur">Fikstür</a>
+      <a href="#program" data-link="program">Program</a>
+      <a href="#kurallar" data-link="kurallar">Kurallar</a>
+      <a href="#karakterler" data-link="karakterler">Karakterler</a>
+      <a href="#oduller" data-link="oduller">Ödüller</a>
+    </nav>
+    <a class="navdisc" href="https://discord.gg/6Y583qvshU" target="_blank" rel="noopener" aria-label="Discord sunucusuna katıl"><svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
+  </header>
+
+  <nav class="tabs glass" aria-label="Sayfalar">
+    <a href="#ana" data-link="ana"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Ana</a>
+    <a href="#fikstur" data-link="fikstur"><svg viewBox="0 0 24 24"><path d="M4 5h5v5H4zM4 14h5v5H4zM15 9.5h5v5h-5zM9 7.5h3v9H9M12 12h3"/></svg>Fikstür</a>
+    <a href="#program" data-link="program"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Program</a>
+    <a href="#kurallar" data-link="kurallar"><svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L18 7v13.5H7zM10 11h5M10 14.5h5"/></svg>Kurallar</a>
+    <a href="#karakterler" data-link="karakterler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>Karakter</a>
+    <a href="#oduller" data-link="oduller"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></svg>Ödül</a>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ANA SAYFA -->
+    <section class="view" data-view="ana" hidden>
+      <div class="home">
+        <div>
+          <img class="logo" src="logo.png" alt="Volleyball Legends">
+          <p class="tag">2v2 Turnuvası · Son 16 Turu</p>
+          <p class="lead">16 takım tek elemede yarışıyor. Kura çekildi, ağaç belli. İlk maçlar bugün, kalanlar haftaya.</p>
+          <div class="btns">
+            <a class="btn discord" href="https://discord.gg/6Y583qvshU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Sunucuya katıl</a>
+            <a class="btn primary" href="#fikstur">Fikstürü aç</a>
+            <a class="btn" href="#kurallar">Kuralları oku</a>
+          </div>
+        </div>
+        <aside class="score glass" aria-live="polite">
+          <p class="lbl" id="nmLabel">Sıradaki maç</p>
+          <div class="sb">
+            <div class="side" id="nmA">—</div>
+            <div class="vsm">VS</div>
+            <div class="side" id="nmB">—</div>
+          </div>
+          <p class="when" id="nmWhen"></p>
+          <span class="count" id="nmCount">—</span>
+        </aside>
+      </div>
+
+      <div class="stages glass">
+        <div class="stg on"><b>Son 16</b><span>BO3</span></div>
+        <div class="stg"><b>Çeyrek final</b><span>BO3</span></div>
+        <div class="stg"><b>Yarı final</b><span>BO5</span></div>
+        <div class="stg"><b>Final</b><span>BO5</span></div>
+      </div>
+
+      <div class="cols2">
+        <div class="panel glass">
+          <h2 class="st">Yaklaşan maçlar</h2>
+          <div id="upcoming"></div>
+        </div>
+        <div class="panel glass">
+          <h2 class="st">Duyurular</h2>
+          <ul class="news">
+            <li><b>Prokaktüs ile ruhi123</b> maçı haftaya Cuma gününe ertelendi.</li>
+            <li>5 ile 8. maçlar haftaya Cumartesi oynanacak. Saatler açıklanacak.</li>
+            <li>Saate itirazı olan iki takım başkanının onayıyla maç erkene alınabilir veya ertelenebilir. Herhangi bir yetkiliye yazın.</li>
+            <li>Kazanan takım maç sonu skor tablosunun ekran görüntüsünü sonuç kanalına atmak zorunda.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FİKSTÜR -->
+    <section class="view" data-view="fikstur" hidden>
+      <p class="eyebrow">Tekli eleme</p>
+      <h1 class="pt">Turnuva ağacı</h1>
+      <p class="sub">Kazanan bir üst tura çıkar, yenilen elenir. Ağacı yana kaydırarak finale kadar takip edebilirsiniz.</p>
+      <div class="bracket-scroll" tabindex="0" aria-label="Turnuva ağacı, yatay kaydırılabilir">
+        <div class="bracket" id="bracket"></div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="view" data-view="program" hidden>
+      <p class="eyebrow">Son 16 Turu</p>
+      <h1 class="pt">Maç programı</h1>
+      <p class="sub">Saatler Türkiye saatine göre. Saati belli olmayan maçlar belli olunca buraya eklenecek.</p>
+      <div class="days" id="days"></div>
+      <div class="note glass">
+        <p><b>Saate itirazınız varsa:</b> iki takım başkanının onayıyla maç erkene alınabilir veya ertelenebilir. Herhangi bir yetkiliye yazmanız yeterli.</p>
+      </div>
+    </section>
+
+    <!-- KURALLAR -->
+    <section class="view" data-view="kurallar" hidden>
+      <p class="eyebrow">Herkes için geçerli</p>
+      <h1 class="pt">Turnuva kuralları</h1>
+      <p class="sub">Turnuvanın adil ve sorunsuz ilerlemesi için tüm takımların bu kurallara uyması zorunludur.</p>
+      <div class="rulebook glass">
+        <div class="rg">
+          <h2>Maç düzeni</h2>
+          <div class="rl"><span class="no">1</span><h3>Maç formatı</h3><div><p>Tekli eleme, yenilen elenir.</p><p>Son 16 ve çeyrek finaller <b>BO3</b> (2 set alan kazanır). Yarı final ve final <b>BO5</b> (3 set alan kazanır).</p></div></div>
+          <div class="rl"><span class="no">2</span><h3>Set puanı</h3><p>Oyun içi standart puanlama geçerli. 15 veya 25 sayıya ilk ulaşan seti alır, 2 sayı fark kuralı var.</p></div>
+          <div class="rl"><span class="no">3</span><h3>Sonuç bildirimi</h3><p>Kazanan takım maç sonu skor tablosunun ekran görüntüsünü sonuç kanalına atmak <b>zorunda</b>.</p></div>
+        </div>
+        <div class="rg">
+          <h2>Maç günü</h2>
+          <div class="rl"><span class="no">4</span><h3>Geç kalma</h3><p>Maç saatinden itibaren <b>10 dakika</b> içinde lobide hazır olmayan takım hükmen mağlup (FF) sayılır.</p></div>
+          <div class="rl"><span class="no">5</span><h3>Bağlantı sorunu</h3><p>Maç başladıktan sonra oyundan düşen olursa time stop atılır ve en fazla <b>5 dakika</b> beklenir. Gelmezse FF sayılır.</p></div>
+          <div class="rl"><span class="no">6</span><h3>Saat değişikliği</h3><p>İki takım başkanı onaylarsa maç erkene alınabilir veya ertelenebilir. Bir yetkiliye yazmanız yeterli.</p></div>
+        </div>
+        <div class="rg">
+          <h2>Yasaklar</h2>
+          <div class="rl"><span class="no">7</span><h3>Hile ve toksiklik</h3><div><p>Hile, fflag, script, bug (glitch) kullanımı ve rakibe yönelik toksik davranış veya küfür kesinlikle yasak. Tespit edilen takım doğrudan <b>diskalifiye</b> edilir.</p><p>Grafik flag legal. Ms geciktiren fflag illegal ve yasak.</p></div></div>
+          <div class="rl"><span class="no">8</span><h3>Dışarıdan oyuncu</h3><p>Maça dışarıdan adam çekmek kesinlikle yasak. Tespit edilirse takım turnuvadan men edilir.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARAKTERLER -->
+    <section class="view" data-view="karakterler" hidden>
+      <p class="eyebrow">Bileğe dayalı</p>
+      <h1 class="pt">Serbest karakterler</h1>
+      <p class="sub">Turnuvada yalnızca bu altı karakter kullanılabilir. Listenin dışındaki OP ve No-Skill karakterler yasak.</p>
+      <div class="roster" id="roster"></div>
+      <div class="warnbar glass">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.1"/></svg>
+        <p>Listede olmayan bir karakterle maça giren takım, ekran görüntüsü veya videoyla kanıtlanırsa doğrudan <b>hükmen mağlup (FF)</b> sayılır.</p>
+      </div>
+    </section>
+
+    <!-- ÖDÜLLER -->
+    <section class="view" data-view="oduller" hidden>
+      <p class="eyebrow">İlk üç takım</p>
+      <h1 class="pt">Ödüller</h1>
+      <p class="sub">Dereceye giren takımlar sunucuda özel rollerle ödüllendirilir.</p>
+      <div class="podium">
+        <article class="pz p1 glass"><div class="n">1</div><h3>Şampiyon</h3><p>Sunucuda özel şampiyon rolü</p></article>
+        <article class="pz p2 glass"><div class="n">2</div><h3>İkinci</h3><p>Özel rol</p></article>
+        <article class="pz p3 glass"><div class="n">3</div><h3>Üçüncü</h3><p>Özel rol</p></article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Volleyball Legends 2v2 · VBL</span>
+    <span><a class="disc-link" href="https://discord.gg/6Y583qvshU" target="_blank" rel="noopener">Discord sunucusu ↗</a> · Tüm takımlara bol şans.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TZ = "+03:00";
+  var DAY = {
+    "2026-11-29": {name:"Pazar", short:"Pzr", label:"29 Kasım", sh:"29 Kas"},
+    "2026-12-04": {name:"Cuma", short:"Cum", label:"4 Aralık", sh:"4 Ara"},
+    "2026-12-05": {name:"Cumartesi", short:"Cmt", label:"5 Aralık", sh:"5 Ara"}
+  };
+
+  /* Sonuçlar geldikçe winners içine "a" veya "b" yazılır, örn. {1:"a"}. Ağaç kendiliğinden ilerler. */
+  var winners = {};
+
+  /* Karakter ikonları hazır olunca icon alanına dosya adı yazılır, örn. icon:"hinto.png". */
+  var CHARS = [
+    {tag:"Timeskip", name:"Hinto", icon:"Timeskip_Hinto_Icon.webp"},
+    {tag:"Timeskip", name:"Kyamo", icon:"Timeskip_Kyamo_Icon.webp"},
+    {name:"Sanju", icon:"Sanju_Icon.webp"},
+    {name:"Jinko", icon:"Jinko.webp"},
+    {name:"Feiko", icon:"Feiko_Icon.webp", ban:"dumb yasak"},
+    {name:"Hidari", icon:"Hidari_Icon.webp"}
+  ];
+
+  var M = [
+    {id:1, a:"trabzon", b:"allahınmubarekeleri", day:"2026-11-29", time:"15:30"},
+    {id:2, a:"prokaktüs", b:"ruhi123", day:"2026-12-04", time:null, postponed:true},
+    {id:3, a:"feto", b:"çitosunoglu", day:"2026-11-29", time:"16:50"},
+    {id:4, a:"babAYAK", b:"tokengang", day:"2026-11-29", time:"18:00"},
+    {id:5, a:"karasuno", b:"van okyanusu", day:"2026-12-05", time:null},
+    {id:6, a:"exorcist", b:"zavarudo", day:"2026-12-05", time:null},
+    {id:7, a:"oneeyed", b:"cattles", day:"2026-12-05", time:null},
+    {id:8, a:"patates kızartması", b:"hamam bocekleri", day:"2026-12-05", time:null}
+  ];
+  var feeders = {9:[1,2],10:[3,4],11:[5,6],12:[7,8],13:[9,10],14:[11,12],15:[13,14]};
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function pad(n){return String(n).padStart(2,"0");}
+
+  function label(id){
+    if(id<=8) return id+". Maç";
+    if(id<=12) return (id-8)+". Çeyrek Final";
+    if(id<=14) return (id-12)+". Yarı Final";
+    return "Final";
+  }
+  function teamOf(id, side){
+    if(id<=8){ var m = M[id-1]; return {n: side==="a" ? m.a : m.b}; }
+    var f = feeders[id][side==="a"?0:1];
+    var w = winners[f];
+    if(w) return teamOf(f, w);
+    return {tbd: label(f)+" kazananı"};
+  }
+  function teamRow(id, side){
+    var t = teamOf(id, side);
+    if(t.tbd) return '<div class="t tbd"><span>'+esc(t.tbd)+'</span></div>';
+    return '<div class="t'+(winners[id]===side?' win':'')+'"><span>'+esc(t.n)+'</span></div>';
+  }
+  function whenTag(m){
+    var d = DAY[m.day];
+    if(m.postponed) return '<em class="pp">Ertelendi · '+d.short+'</em>';
+    if(m.time) return '<em>'+d.short+' '+m.time+'</em>';
+    return '<em>'+d.short+' '+d.sh+'</em>';
+  }
+  function card(id, head, fin){
+    var tag = id<=8 ? whenTag(M[id-1]) : "";
+    return '<div class="m glass'+(fin?" fin":"")+'"><div class="mh"><span>'+head+'</span>'+tag+'</div>'+teamRow(id,"a")+teamRow(id,"b")+'</div>';
+  }
+
+  function renderBracket(){
+    var rounds = [
+      {title:"Son 16", fmt:"BO3", ids:[1,2,3,4,5,6,7,8], head:function(id){return "Maç "+id;}},
+      {title:"Çeyrek final", fmt:"BO3", ids:[9,10,11,12], head:function(id){return "ÇF "+(id-8);}},
+      {title:"Yarı final", fmt:"BO5", ids:[13,14], head:function(id){return "YF "+(id-12);}},
+      {title:"Final", fmt:"BO5", ids:[15], head:function(){return "Final";}, final:true}
+    ];
+    document.getElementById("bracket").innerHTML = rounds.map(function(r){
+      var slots = r.ids.map(function(id, i){
+        var pos = r.final ? "" : (i%2===0 ? " top" : " bot");
+        return '<div class="slot'+pos+'">'+card(id, r.head(id), r.final)+'</div>';
+      }).join("");
+      return '<div class="round'+(r.final?" final":"")+'"><h3>'+r.title+'<span>'+r.fmt+'</span></h3><div class="slots">'+slots+'</div></div>';
+    }).join("");
+  }
+
+  function renderDays(){
+    var subs = {"2026-11-29":"Son 16 Turu, bugün","2026-12-04":"Ertelenen maç","2026-12-05":"Son 16 Turu devam ediyor"};
+    document.getElementById("days").innerHTML = ["2026-11-29","2026-12-04","2026-12-05"].map(function(day){
+      var d = DAY[day];
+      var list = M.filter(function(m){return m.day===day;}).sort(function(a,b){
+        return (a.time||"99:99") < (b.time||"99:99") ? -1 : 1;
+      });
+      var rows = list.map(function(m){
+        var tm = m.time ? '<div class="tm">'+m.time+'</div>' : '<div class="tm none">Saat açıklanacak</div>';
+        var flag = m.postponed ? '<br><span class="flag">Haftaya ertelendi</span>' : "";
+        return '<div class="row">'+tm+'<div class="vs"><small>Maç '+m.id+'</small>'+esc(m.a)+'<i>vs</i>'+esc(m.b)+flag+'</div></div>';
+      }).join("");
+      return '<article class="day glass"><h3>'+d.name+'</h3><p class="ds">'+d.label+' · '+subs[day]+'</p>'+rows+'</article>';
+    }).join("");
+  }
+
+  function renderUpcoming(){
+    var list = M.filter(function(m){return !winners[m.id];}).sort(function(a,b){
+      var ka = a.day+(a.time||"99:99"), kb = b.day+(b.time||"99:99");
+      return ka<kb?-1:(ka>kb?1:0);
+    }).slice(0,5);
+    document.getElementById("upcoming").innerHTML = list.map(function(m){
+      var d = DAY[m.day];
+      var w = m.time ? '<span class="w">'+d.short+' '+m.time+'</span>' : '<span class="w none">'+d.short+' '+d.sh+'</span>';
+      return '<div class="up">'+w+'<div class="v">'+esc(m.a)+'<i>vs</i>'+esc(m.b)+'</div></div>';
+    }).join("");
+  }
+
+  function renderRoster(){
+    document.getElementById("roster").innerHTML = CHARS.map(function(c){
+      var ic = c.icon ? '<img src="'+esc(c.icon)+'" alt="'+esc(c.name)+'">' : '<b>'+esc(c.name.charAt(0))+'</b>';
+      return '<article class="ch glass"><div class="ic">'+ic+'</div><div>'+(c.tag?'<small>'+esc(c.tag)+'</small>':'<small>&nbsp;</small>')+'<h3>'+esc(c.name)+'</h3>'+(c.ban?'<span class="no">'+esc(c.ban)+'</span>':'')+'</div></article>';
+    }).join("");
+  }
+
+  function fmt(ms){
+    var s = Math.max(0, Math.floor(ms/1000));
+    var d = Math.floor(s/86400); s -= d*86400;
+    var h = Math.floor(s/3600); s -= h*3600;
+    var m = Math.floor(s/60); s -= m*60;
+    var out = [];
+    if(d) out.push(d+" gün");
+    if(d||h) out.push(h+" sa");
+    out.push(pad(m)+" dk");
+    if(!d) out.push(pad(s)+" sn");
+    return out.join(" ");
+  }
+  function setNext(lbl, a, b, when, count, cls){
+    document.getElementById("nmLabel").textContent = lbl;
+    document.getElementById("nmA").textContent = a;
+    document.getElementById("nmB").textContent = b;
+    document.getElementById("nmWhen").textContent = when;
+    var c = document.getElementById("nmCount");
+    c.textContent = count;
+    c.className = "count"+(cls?" "+cls:"");
+  }
+  function tick(){
+    var now = Date.now();
+    var timed = M.filter(function(m){return m.time && !winners[m.id];}).map(function(m){
+      return {m:m, t:new Date(m.day+"T"+m.time+":00"+TZ).getTime()};
+    }).sort(function(a,b){return a.t-b.t;});
+    var pick = null;
+    for(var i=0;i<timed.length;i++){ if(now < timed[i].t + 10*60000){ pick = timed[i]; break; } }
+    if(pick){
+      var d = DAY[pick.m.day];
+      var when = d.name+", "+d.label+" · "+pick.m.time;
+      if(pick.t > now) setNext("Sıradaki maç", pick.m.a, pick.m.b, when, "Başlamasına "+fmt(pick.t-now), "");
+      else setNext("Lobi açık", pick.m.a, pick.m.b, when, "Hazır olmak için "+fmt(pick.t+600000-now), "live");
+      return;
+    }
+    var un = M.filter(function(m){
+      return !m.time && !winners[m.id] && new Date(m.day+"T23:59:00"+TZ).getTime() > now;
+    }).sort(function(a,b){return a.day<b.day?-1:(a.day>b.day?1:a.id-b.id);})[0];
+    if(un){
+      var dd = DAY[un.day];
+      setNext("Sıradaki maç", un.a, un.b, dd.name+", "+dd.label, "Saat açıklanacak", "off");
+    } else {
+      setNext("Turnuva", "Yeni maçlar", "yakında", "", "Takipte kalın", "off");
+    }
+  }
+
+  /* sayfa yönlendirme (hash) */
+  var PAGES = ["ana","fikstur","program","kurallar","karakterler","oduller"];
+  var first = true;
+  function route(){
+    var h = (location.hash||"").replace("#","");
+    var key = PAGES.indexOf(h) >= 0 ? h : "ana";
+    document.querySelectorAll(".view").forEach(function(v){ v.hidden = v.getAttribute("data-view") !== key; });
+    document.querySelectorAll("[data-link]").forEach(function(a){
+      if(a.getAttribute("data-link")===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    if(!first) window.scrollTo(0,0);
+    first = false;
+  }
+
+  renderBracket();
+  renderDays();
+  renderUpcoming();
+  renderRoster();
+  tick();
+  setInterval(tick, 1000);
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+<script>
+(function(){
+  var c = document.querySelector(".bg .fx");
+  if(!c || !c.getContext) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var g = c.getContext("2d"), p = [], W = 0, H = 0, d = 1;
+  function size(){
+    d = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.width = Math.floor(innerWidth * d);
+    H = c.height = Math.floor(innerHeight * d);
+    var n = Math.min(140, Math.round(innerWidth * innerHeight / 22000));
+    p = [];
+    for(var i = 0; i < n; i++){
+      p.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: (Math.random() * 1.7 + .5) * d,
+        vx: (Math.random() - .5) * .16 * d,
+        vy: (-(Math.random() * .3 + .06)) * d,
+        a: Math.random() * .45 + .12,
+        warm: Math.random() < .7
+      });
+    }
+  }
+  function loop(){
+    g.clearRect(0, 0, W, H);
+    for(var i = 0; i < p.length; i++){
+      var q = p[i];
+      q.x += q.vx; q.y += q.vy;
+      if(q.y < -12) { q.y = H + 12; q.x = Math.random() * W; }
+      if(q.x < -12) q.x = W + 12;
+      if(q.x > W + 12) q.x = -12;
+      g.beginPath();
+      g.arc(q.x, q.y, q.r, 0, 6.2832);
+      g.fillStyle = q.warm ? "rgba(255,178,26," + q.a + ")" : "rgba(110,150,255," + (q.a * .8) + ")";
+      g.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  addEventListener("resize", size);
+  size();
+  loop();
+})();
+</script>
+
+</body></html>
