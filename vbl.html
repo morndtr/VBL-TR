@@ -247,6 +247,15 @@ h2.st{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-sp
 .modal .tip b{color:var(--fg);font-weight:600}
 .modal .ban{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent2);background:rgba(255,106,43,.1);border-radius:0 10px 10px 0;font-size:.89rem;line-height:1.55;color:var(--muted)}
 .modal .ban b{display:block;margin-bottom:4px;color:var(--accent2);font-family:var(--disp);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.modal .tname{margin:3px 0 0;font-family:var(--disp);font-weight:800;font-size:1.65rem;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.players{display:grid;gap:10px;margin-top:18px}
+.pl{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid var(--lo);border-radius:14px;background:var(--glass)}
+.pl .av{width:60px;height:60px;border-radius:12px;object-fit:cover;background:var(--soft);border:1px solid var(--lo);display:block}
+.pl .pn{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+.pl .pu{display:block;margin-top:2px;color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+.pl .cap{padding:1px 8px;border-radius:999px;background:rgba(255,106,43,.16);color:var(--accent2);font-family:var(--disp);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tlink{cursor:pointer}
+.tlink:hover,.tlink:focus-visible{color:var(--accent)}
 
 /* ödüller */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
@@ -468,6 +477,12 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       <div id="infoWho"></div>
     </div>
   </div>
+  <div class="modal" id="team" hidden role="dialog" aria-modal="true" aria-label="Takım kadrosu">
+    <div class="sheet" tabindex="-1">
+      <button class="x" type="button" id="teamClose" aria-label="Kapat">×</button>
+      <div id="teamWho"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -505,6 +520,74 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       tip:"Servis ve smaçta sol tarafı zorla; alışık olmayan rakip geç kalır."}
   ];
 
+  function av(hash, fmt){ return "oyuncular/" + hash + "." + (fmt ? fmt.toLowerCase() : "webp"); }
+  var TEAMS = {
+    "my little trabzon": {name:"My Little Trabzon", players:[
+      {name:"𝐃︱gony*", user:"666oilolo", img:av("4D46EBD59E9D9046ED6371BB1C73E90D")},
+      {name:"Tatli Pittik", user:"poocndr", img:av("F50A59AAD51ABF9ABA9C7E07241E5F3D")}
+    ]},
+    "allahınmubarekeleri": {name:"Allahınmubarekkulları", players:[
+      {name:"†𝒀𝒖𝒒𝒊𝒊", user:"Berat_123he/uwksg52", img:av("B5840B8AFC12CC09E6D0F36CC18BDE2F")},
+      {name:"๖ۣۜWeisse", user:"Soda26x", img:av("B5625F62AA22CA9B3F0C778F0BB5DAED")}
+    ]},
+    "prokaktüs": {name:"Prokaktüs", players:[
+      {name:"JETT", user:"Cclove · Efekokolos909", cap:true, img:av("B808702B83219F993E2C2EA3887D4DDC")},
+      {name:"𝓁ℯ𝓍ℴna", user:"pro_brainrot55", img:av("1C64BDDEE00D602FBDE44CE28837A20A")}
+    ]},
+    "ruhi123": {name:"Ruhi123", players:[
+      {name:"Night", user:"xNightytr", img:av("E0242F36BA1A8231B5C3976734F857E9")},
+      {name:"abugannuc", user:"TRFutbolcu", img:av("6885BC886F15272671DDB3671FBA5A40")}
+    ]},
+    "feto": {name:"Fetonun Askerleri", players:[
+      {name:"kazuzu", user:"kazuyayim", img:av("28621157E2988C8FD12677EACF69654A")},
+      {name:"𝓚𝓾𝓬𝓾𝓴𝓖𝓸𝓳𝓸", user:"AbdullahSeve", img:av("908489C3C3D9921CA345D9F0AFBD6232")}
+    ]},
+    "çitosunoglu": {name:"Çitosun Oğlu", players:[
+      {name:"Cyrus", img:av("B737F8B0AF43E3D0A184D635E9B23462")},
+      {name:"Akagami", user:"megumibachira12", img:av("B5889A16F06184B06A5B896329E789B0")}
+    ]},
+    "babAYAK": {name:"babAYAK", players:[
+      {name:"arsa", user:"arsaefeyel", cap:true, img:av("E2C0CC19FA12561D1C383C66F055B8F4")},
+      {name:"Swoxy (Crimson 2 comp :3)", user:"BakBiElcan", img:av("2CCD7A8F02A06F29BFE85471EADA82A8")}
+    ]},
+    "tokengang": {name:"Token Gang", players:[
+      {name:"azyx", user:"allahyenilmezz2", img:av("E418EA3C01502C771A95EB464136DC36","Png")},
+      {name:"Murcielago", user:"BJKH4SANBJK", img:av("7EF069978A254BA19299A332AF055ED7","Png")}
+    ]},
+    "karasuno": {name:"Karasuno", players:[
+      {name:"Zeus", user:"15zeusss", img:av("7DE2B8B84B531B2BFFFB0026E6F46144","Png")},
+      {name:"RetiredRayz", user:"rayz_sukuna08", img:av("BB41F5F5384E58B31C04355025EA4B5B","Png")}
+    ]},
+    "van okyanusu": {name:"Van Okyanusu", players:[
+      {name:"_Yusen", user:"yusenC8X", img:av("4220290349DC133C98F8969636AB7F83","Png")},
+      {name:"KingoFPlayss", user:"kingofplaysz", img:av("1500BB65B7827F33A178A3340E68D214","Png")}
+    ]},
+    "exorcist": {name:"Exorcist", players:[
+      {name:"EgeWasTaken", user:"Fn3xx1903", img:av("ACFC029D919706C93B34AEC1E1985BC0","Png")},
+      {name:"Göktuğ", user:"L3AR0X0", img:av("D689CF78042A39D6822D0ABC935463A9","Png")}
+    ]},
+    "zavarudo": {name:"Za Warudo", players:[
+      {name:"𝔄𝔱𝔄", user:"xxESAD06xx", img:av("C1669EB22A0FA4D60B4E6237854F5A57","Png")},
+      {name:"𝙴𝚖𝚛", user:"EHORGRJJ", img:av("57389EE055D4A7C22A12358E671D017C","Png")}
+    ]},
+    "oneeyed": {name:"ONEEYED", players:[
+      {name:"ozan", user:"ozan123skl", cap:true, img:av("C2FDF4DE835A9EE5E0575BAA95ECD5DA","Png")},
+      {name:"Wuuz", user:"cassios06", img:av("E45D1E8C2AEF701CAF9FBE50CD118D69","Png")}
+    ]},
+    "cattles": {name:"Cattles", players:[
+      {name:"Lunaris", user:"adememir111", img:av("4A8C40605B832CC32068E58E789A55B6","Png")},
+      {name:"Eymen", user:"Volleyballpro0089", img:av("115572FE4BBAFF9247196103C652162C","Png")}
+    ]},
+    "patates kızartması": {name:"Patates Kızartması", players:[
+      {name:"Narukami", user:"erenymnn", img:av("25B45807839D85A5CB76EEEDF22CD4CA","Png")},
+      {name:".", user:"EmirNadir79", img:av("8E11132EBDB01B2C3B00AF7BD9056D8F")}
+    ]},
+    "hamam bocekleri": {name:"Hamam Böcekleri", players:[
+      {name:"Beammm", user:"Sound_s0s", cap:true, img:av("E1B20A763A8906DE7F6BFEA8E0B4C624","Png")},
+      {name:"Wertixz", user:"frnwh_CGYY", img:av("09C2CF668BD2E96FAAA6226F039A73D7")}
+    ]}
+  };
+
   var M = [
     {id:1, a:"my little trabzon", b:"allahınmubarekeleri", day:"2026-11-29", time:"15:30"},
     {id:2, a:"prokaktüs", b:"ruhi123", day:"2026-12-04", time:null, postponed:true},
@@ -536,7 +619,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   function teamRow(id, side){
     var t = teamOf(id, side);
     if(t.tbd) return '<div class="t tbd"><span>'+esc(t.tbd)+'</span></div>';
-    return '<div class="t'+(winners[id]===side?' win':'')+'"><span>'+esc(t.n)+'</span></div>';
+    return '<div class="t'+(winners[id]===side?' win':'')+'"><span class="tlink" role="button" tabindex="0" data-team="'+esc(t.n)+'">'+esc(t.n)+'</span></div>';
   }
   function whenTag(m){
     var d = DAY[m.day];
@@ -575,7 +658,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       var rows = list.map(function(m){
         var tm = m.time ? '<div class="tm">'+m.time+'</div>' : '<div class="tm none">Saat açıklanacak</div>';
         var flag = m.postponed ? '<br><span class="flag">Haftaya ertelendi</span>' : "";
-        return '<div class="row">'+tm+'<div class="vs"><small>Maç '+m.id+'</small><span class="tn">'+esc(m.a)+'</span><wbr><i>vs</i><span class="tn">'+esc(m.b)+'</span>'+flag+'</div></div>';
+        return '<div class="row">'+tm+'<div class="vs"><small>Maç '+m.id+'</small><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.a)+'">'+esc(m.a)+'</span><wbr><i>vs</i><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.b)+'">'+esc(m.b)+'</span>'+flag+'</div></div>';
       }).join("");
       return '<article class="day glass"><h3>'+d.name+'</h3><p class="ds">'+d.label+' · '+subs[day]+'</p>'+rows+'</article>';
     }).join("");
@@ -589,7 +672,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     document.getElementById("upcoming").innerHTML = list.map(function(m){
       var d = DAY[m.day];
       var w = m.time ? '<span class="w">'+d.short+' '+m.time+'</span>' : '<span class="w none">'+d.short+' '+d.sh+'</span>';
-      return '<div class="up">'+w+'<div class="v"><span class="tn">'+esc(m.a)+'</span><wbr><i>vs</i><span class="tn">'+esc(m.b)+'</span></div></div>';
+      return '<div class="up">'+w+'<div class="v"><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.a)+'">'+esc(m.a)+'</span><wbr><i>vs</i><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.b)+'">'+esc(m.b)+'</span></div></div>';
     }).join("");
   }
 
@@ -619,7 +702,49 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   }
   document.getElementById("infoClose").addEventListener("click", closeInfo);
   infoEl.addEventListener("click", function(e){ if(e.target === infoEl) closeInfo(); });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeInfo(); });
+
+  var teamEl = document.getElementById("team");
+  var teamFocus = null;
+  function closeTeam(){
+    if(teamEl.hidden) return;
+    teamEl.hidden = true;
+    document.body.style.overflow = "";
+    if(teamFocus){ teamFocus.focus(); teamFocus = null; }
+  }
+  function openTeam(name, from){
+    var t = TEAMS[name];
+    if(!t) return;
+    teamFocus = from || null;
+    document.getElementById("teamWho").innerHTML =
+      '<div class="head"><p class="who">Takım kadrosu</p>'+
+      '<h3 class="aname tname">'+esc(t.name || name)+'</h3></div>'+
+      '<div class="players">'+t.players.map(function(pl){
+        return '<div class="pl">'+
+          (pl.img ? '<img class="av" src="'+esc(pl.img)+'" alt="'+esc(pl.name)+'" loading="lazy">' : '<div class="av"></div>')+
+          '<div><span class="pn">'+esc(pl.name)+(pl.cap ? '<span class="cap">Kaptan</span>' : '')+'</span>'+
+          (pl.user ? '<span class="pu">@'+esc(pl.user)+'</span>' : '')+
+          '</div></div>';
+      }).join('')+'</div>';
+    teamEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    teamEl.querySelector(".sheet").focus();
+  }
+  teamEl.addEventListener("click", function(e){ if(e.target === teamEl) closeTeam(); });
+  teamEl.addEventListener("error", function(e){
+    if(e.target && e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+  }, true);
+  document.getElementById("teamClose").addEventListener("click", closeTeam);
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("[data-team]") : null;
+    if(el){ e.preventDefault(); openTeam(el.getAttribute("data-team"), el); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeInfo(); closeTeam(); return; }
+    if((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-team")){
+      e.preventDefault();
+      openTeam(e.target.getAttribute("data-team"), e.target);
+    }
+  });
 
   function renderRoster(){
     document.getElementById("roster").innerHTML = CHARS.map(function(c, i){
