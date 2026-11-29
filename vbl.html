@@ -225,6 +225,25 @@ h2.st{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-sp
 .warnbar p{margin:0;color:var(--muted)}
 .warnbar b{color:var(--fg);font-weight:600}
 
+/* stil bilgi penceresi */
+.ch{cursor:pointer;transition:transform .15s ease}
+.ch:hover{transform:translateY(-3px)}
+.ch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:rgba(3,4,10,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal .sheet{outline:none;position:relative;width:min(100%,460px);max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--stroke);border-radius:20px;padding:24px 24px 22px;text-align:left;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.modal .sheet::before{content:"";position:absolute;inset:0 0 auto;height:2px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--accent),transparent 75%)}
+.modal .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:1px solid var(--stroke);border-radius:50%;background:var(--glass);color:var(--fg);font-size:19px;line-height:1;cursor:pointer}
+.modal .x:hover{background:var(--glass-2)}
+.modal .head{padding-right:34px}
+.modal .who{margin:0;font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;color:var(--muted)}
+.modal .aname{margin:3px 0 0;font-family:var(--disp);font-weight:800;font-size:1.65rem;line-height:1;text-transform:uppercase}
+.modal .kind{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.modal .fig{margin:20px 0 4px;text-align:center}
+.modal .mech{display:inline-block;width:auto;max-width:100%;max-height:150px;height:auto}
+.modal .desc{margin:16px 0 0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.modal .tip{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--lo);font-size:.89rem;line-height:1.55;color:var(--muted)}
+.modal .tip b{color:var(--fg);font-weight:600}
+
 /* ödüller */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
 .pz{padding:26px 24px 24px}
@@ -438,6 +457,13 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     <span>Volleyball Legends 2v2 · VBL</span>
     <span><a class="disc-link" href="https://discord.gg/6Y583qvshU" target="_blank" rel="noopener">Discord sunucusu ↗</a> · Tüm takımlara bol şans.</span>
   </footer>
+
+  <div class="modal" id="info" hidden role="dialog" aria-modal="true" aria-label="Stil bilgisi">
+    <div class="sheet" tabindex="-1">
+      <button class="x" type="button" id="infoClose" aria-label="Kapat">×</button>
+      <div id="infoWho"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -454,12 +480,24 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
 
   /* Karakter ikonları hazır olunca icon alanına dosya adı yazılır, örn. icon:"hinto.png". */
   var CHARS = [
-    {tag:"Timeskip", name:"Hinto", icon:"Timeskip_Hinto_Icon.webp"},
-    {tag:"Timeskip", name:"Kyamo", icon:"Timeskip_Kyamo_Icon.webp"},
-    {name:"Sanju", icon:"Sanju_Icon.webp"},
-    {name:"Jinko", icon:"Jinko.webp"},
-    {name:"Feiko", icon:"Feiko_Icon.webp", ban:"dump yasak"},
-    {name:"Hidari", icon:"Hidari_Icon.webp"}
+    {tag:"Timeskip", name:"Hinto", icon:"Timeskip_Hinto_Icon.webp", ability:"Süper Smaç", mech:"Super_spike",
+      desc:"Hareket ederken dolan bir bar var. Bar %85'i geçtiğinde smaç, mor yıldırımlı Süper Smaç olur ve tavan smaç gücünün üstüne çıkar.",
+      tip:"Durursan bar anında boşalır; zıplarken dolmaz ama boşalmaz. %85'i görüp son anda zıpla."},
+    {tag:"Timeskip", name:"Kyamo", icon:"Timeskip_Kyamo_Icon.webp", ability:"Süper Pas", mech:"Super_set",
+      desc:"Yan eğimli pas, topu sabit bir mesafe süzüp dik düşürür. Mesafe Gelişmiş Kontroller ile ayarlanır.",
+      tip:"Mesafeyi arkadaşının koşu yoluna göre ayarla; yüksek pas yerine kısa süzülme daha zor karşılanır."},
+    {name:"Sanju", icon:"Sanju_Icon.webp", ability:"Süper Eğim", mech:"Super_tilt",
+      desc:"Normal eğim yalnızca yana uzanım verir ve yönü değiştirmez. Sanju'da eğimli smaç, baktığın yönden birkaç derece sapar.",
+      tip:"Çapraz köşe ve blok dışı vuruşlar için yan eğimi kullan."},
+    {name:"Jinko", icon:"Jinko.webp", ability:"Falsolu Smaç", mech:"Curveball",
+      desc:"Yan eğim topa falso, geri eğim backspin verir; ikisi serviste de çalışır. Vuruş gücü düştükçe falso artar.",
+      tip:"Gücü kıs, falsayı büyüt; eğimleri birleştirerek topun düşeceği yeri seç."},
+    {name:"Feiko", icon:"Feiko_Icon.webp", ban:"dump yasak", ability:"Pasör Dump", mech:"Dump_set",
+      desc:"Dump pas ile stop pas arasında geçiş yaparsın. Öne eğim + pas, topu rakip sahaya indirir; mesafeyi Gelişmiş Kontroller belirler.",
+      tip:"Blok üstünden sürpriz dump için kısa mesafe seç, alanı aç."},
+    {name:"Hidari", icon:"Hidari_Icon.webp", ability:"Sol Taraf", mech:"Left_Side",
+      desc:"Top sol kola yakınken vuruş çok hızlı ve dik düşer. Geri eğimle arka saha sayıları kolaylaşır; her vuruşa kırmızı yıldırım eşlik eder.",
+      tip:"Servis ve smaçta sol tarafı zorla; alışık olmayan rakip geç kalır."}
   ];
 
   var M = [
@@ -550,11 +588,45 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     }).join("");
   }
 
+  var infoEl = document.getElementById("info");
+  var lastFocus = null;
+  function closeInfo(){
+    if(infoEl.hidden) return;
+    infoEl.hidden = true;
+    document.body.style.overflow = "";
+    if(lastFocus){ lastFocus.focus(); lastFocus = null; }
+  }
+  function openInfo(i, from){
+    var c = CHARS[i];
+    if(!c || !c.ability) return;
+    lastFocus = from || null;
+    document.getElementById("infoWho").innerHTML =
+      '<div class="head"><p class="who">'+esc(c.name)+(c.tag ? ' · '+esc(c.tag) : '')+'</p>'+
+      '<h3 class="aname">'+esc(c.ability)+'</h3>'+
+      '<span class="kind">Gizli Özel</span></div>'+
+      '<div class="fig"><img class="mech" src="stiller/'+esc(c.mech)+'.webp" alt="'+esc(c.ability)+'"></div>'+
+      '<p class="desc">'+esc(c.desc)+'</p>'+
+      (c.tip ? '<p class="tip"><b>İpucu:</b> '+esc(c.tip)+'</p>' : '');
+    infoEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    infoEl.querySelector(".sheet").focus();
+  }
+  document.getElementById("infoClose").addEventListener("click", closeInfo);
+  infoEl.addEventListener("click", function(e){ if(e.target === infoEl) closeInfo(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeInfo(); });
+
   function renderRoster(){
-    document.getElementById("roster").innerHTML = CHARS.map(function(c){
+    document.getElementById("roster").innerHTML = CHARS.map(function(c, i){
       var ic = c.icon ? '<img src="'+esc(c.icon)+'" alt="'+esc(c.name)+'">' : '<b>'+esc(c.name.charAt(0))+'</b>';
-      return '<article class="ch glass"><div class="ic">'+ic+'</div><div>'+(c.tag?'<small>'+esc(c.tag)+'</small>':'<small>&nbsp;</small>')+'<h3>'+esc(c.name)+'</h3>'+(c.ban?'<span class="no">'+esc(c.ban)+'</span>':'')+'</div></article>';
+      return '<article class="ch glass" role="button" tabindex="0" data-i="'+i+'" aria-haspopup="dialog" aria-label="'+esc(c.name)+' bilgisi"><div class="ic">'+ic+'</div><div>'+(c.tag?'<small>'+esc(c.tag)+'</small>':'<small>&nbsp;</small>')+'<h3>'+esc(c.name)+'</h3>'+(c.ban?'<span class="no">'+esc(c.ban)+'</span>':'')+'</div></article>';
     }).join("");
+    document.querySelectorAll("#roster .ch").forEach(function(el){
+      var i = +el.getAttribute("data-i");
+      el.addEventListener("click", function(){ openInfo(i, el); });
+      el.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openInfo(i, el); }
+      });
+    });
   }
 
   function fmt(ms){
