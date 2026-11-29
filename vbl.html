@@ -243,6 +243,8 @@ h2.st{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-sp
 .modal .desc{margin:16px 0 0;color:var(--muted);font-size:.97rem;line-height:1.6}
 .modal .tip{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--lo);font-size:.89rem;line-height:1.55;color:var(--muted)}
 .modal .tip b{color:var(--fg);font-weight:600}
+.modal .ban{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent2);background:rgba(255,106,43,.1);border-radius:0 10px 10px 0;font-size:.89rem;line-height:1.55;color:var(--muted)}
+.modal .ban b{display:block;margin-bottom:4px;color:var(--accent2);font-family:var(--disp);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
 
 /* ödüller */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
@@ -494,7 +496,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       tip:"Gücü kıs, falsayı büyüt; eğimleri birleştirerek topun düşeceği yeri seç."},
     {name:"Feiko", icon:"Feiko_Icon.webp", ban:"dump yasak", ability:"Pasör Dump", mech:"Dump_set",
       desc:"Dump pas ile stop pas arasında geçiş yaparsın. Öne eğim + pas, topu rakip sahaya indirir; mesafeyi Gelişmiş Kontroller belirler.",
-      tip:"Blok üstünden sürpriz dump için kısa mesafe seç, alanı aç."},
+      tip:"Dump pas yerine stop pas kullan; bilgi kartı sadece stilin ne yaptığını anlatır.",
+      banNote:"Stop pas serbest, dump yasak. Dump pas, normal pas gibi başlayıp topu rakip sahada boşluğa indiriyor. Gelişmiş Kontroller ile açı ve mesafe serbestçe seçildiği için karşı takımın tepki süresi kalmıyor; bu da bilek yerine gizli vuruşa dayanan bir no-skill avantajı doğuruyor. Bu yüzden Feiko turnuvada oynanabilir ama dump kullanımı yasak. Tespit edilirse turnuvanın yasaklar kapsamı gereği takım hükmen mağlup (FF) sayılır."},
     {name:"Hidari", icon:"Hidari_Icon.webp", ability:"Sol Taraf", mech:"Left_Side",
       desc:"Top sol kola yakınken vuruş çok hızlı ve dik düşer. Geri eğimle arka saha sayıları kolaylaşır; her vuruşa kırmızı yıldırım eşlik eder.",
       tip:"Servis ve smaçta sol tarafı zorla; alışık olmayan rakip geç kalır."}
@@ -606,7 +609,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       '<span class="kind">Gizli Özel</span></div>'+
       '<div class="fig"><img class="mech" src="stiller/'+esc(c.mech)+'.webp" alt="'+esc(c.ability)+'"></div>'+
       '<p class="desc">'+esc(c.desc)+'</p>'+
-      (c.tip ? '<p class="tip"><b>İpucu:</b> '+esc(c.tip)+'</p>' : '');
+      (c.tip ? '<p class="tip"><b>İpucu:</b> '+esc(c.tip)+'</p>' : '')+
+      (c.banNote ? '<p class="ban"><b>Turnuva notu · neden yasak</b>'+esc(c.banNote)+'</p>' : '');
     infoEl.hidden = false;
     document.body.style.overflow = "hidden";
     infoEl.querySelector(".sheet").focus();
