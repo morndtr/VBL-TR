@@ -593,10 +593,10 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     {id:2, a:"prokaktüs", b:"ruhi123", day:"2026-12-04", time:null, postponed:true},
     {id:3, a:"feto", b:"çitosunoglu", day:"2026-11-29", time:"16:50"},
     {id:4, a:"babAYAK", b:"tokengang", day:"2026-11-29", time:"18:00"},
-    {id:5, a:"karasuno", b:"van okyanusu", day:"2026-12-05", time:null},
-    {id:6, a:"exorcist", b:"zavarudo", day:"2026-12-05", time:null},
-    {id:7, a:"oneeyed", b:"cattles", day:"2026-12-05", time:null},
-    {id:8, a:"patates kızartması", b:"hamam bocekleri", day:"2026-12-05", time:null}
+    {id:5, a:"karasuno", b:"van okyanusu", day:"2026-12-04", time:null},
+    {id:6, a:"exorcist", b:"zavarudo", day:"2026-12-04", time:null},
+    {id:7, a:"oneeyed", b:"cattles", day:"2026-12-04", time:null},
+    {id:8, a:"patates kızartması", b:"hamam bocekleri", day:"2026-12-04", time:null}
   ];
   var feeders = {9:[1,2],10:[3,4],11:[5,6],12:[7,8],13:[9,10],14:[11,12],15:[13,14]};
 
@@ -649,8 +649,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   }
 
   function renderDays(){
-    var subs = {"2026-11-29":"Son 16 Turu, bugün","2026-12-04":"Ertelenen maç","2026-12-05":"Son 16 Turu devam ediyor"};
-    document.getElementById("days").innerHTML = ["2026-11-29","2026-12-04","2026-12-05"].map(function(day){
+    var subs = {"2026-11-29":"Son 16 Turu, bugün","2026-12-04":"Son 16 Turu devam ediyor","2026-12-05":"Son 16 Turu devam ediyor"};
+    document.getElementById("days").innerHTML = ["2026-11-29","2026-12-04"].map(function(day){
       var d = DAY[day];
       var list = M.filter(function(m){return m.day===day;}).sort(function(a,b){
         return (a.time||"99:99") < (b.time||"99:99") ? -1 : 1;
