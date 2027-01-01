@@ -142,7 +142,7 @@ h2.st{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-sp
 .count.live{background:rgba(255,60,80,.22);color:var(--accent2)}
 .count.off{font-size:1.05rem;background:var(--glass-2);color:var(--muted)}
 
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
 .stg{padding:16px 18px;border-left:1px solid var(--lo)}
 .stg:first-child{border-left:0}
 .stg b{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:1.12rem}
@@ -356,8 +356,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       <div class="home">
         <div>
           <img class="logo mascot" src="logo-mascot.webp" alt="VBL:TR League">
-          <p class="tag">VBL:TR League · 2v2 Turnuvası · Son 16 Turu</p>
-          <p class="lead">16 takım tek elemede yarışıyor. Kura çekildi, ağaç belli. İlk maçlar bugün, kalanlar haftaya.</p>
+          <p class="tag">VBL:TR League · 2v2 Turnuvası · Çeyrek Final</p>
+          <p class="lead">8 takım tek elemede yarışıyor. Kura çekildi, ağaç belli.</p>
           <div class="btns">
             <a class="btn" href="#kurallar" hidden>Kuralları oku</a>
           </div>
@@ -375,8 +375,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       </div>
 
       <div class="stages glass">
-        <div class="stg on"><b>Son 16</b><span>BO3</span></div>
-        <div class="stg"><b>Çeyrek final</b><span>BO3</span></div>
+        <div class="stg on"><b>Çeyrek final</b><span>BO3</span></div>
         <div class="stg"><b>Yarı final</b><span>BO5</span></div>
         <div class="stg"><b>Final</b><span>BO5</span></div>
       </div>
@@ -405,7 +404,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
 
     <!-- PROGRAM -->
     <section class="view" data-view="program" hidden>
-      <p class="eyebrow">Son 16 Turu</p>
+      <p class="eyebrow">Çeyrek Final</p>
       <h1 class="pt">Maç programı</h1>
       <p class="sub">Saatler Türkiye saatine göre. Saati belli olmayan maçlar belli olunca buraya eklenecek.</p>
       <div class="days" id="days"></div>
@@ -422,7 +421,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       <div class="rulebook glass">
         <div class="rg">
           <h2>Maç düzeni</h2>
-          <div class="rl"><span class="no">1</span><h3>Maç formatı</h3><div><p>Tekli eleme, yenilen elenir.</p><p>Son 16 ve çeyrek finaller <b>BO3</b> (2 set alan kazanır). Yarı final ve final <b>BO5</b> (3 set alan kazanır).</p></div></div>
+          <div class="rl"><span class="no">1</span><h3>Maç formatı</h3><div><p>Tekli eleme, yenilen elenir.</p><p>Çeyrek finaller <b>BO3</b> (2 set alan kazanır). Yarı final ve final <b>BO5</b> (3 set alan kazanır).</p></div></div>
           <div class="rl"><span class="no">2</span><h3>Set puanı</h3><p>Oyun içi standart puanlama geçerli. 15 veya 25 sayıya ilk ulaşan seti alır, 2 sayı fark kuralı var.</p></div>
           <div class="rl"><span class="no">3</span><h3>Sonuç bildirimi</h3><p>Kazanan takım maç sonu skor tablosunun ekran görüntüsünü sonuç kanalına atmak <b>zorunda</b>.</p></div>
         </div>
@@ -495,7 +494,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   };
 
   /* Sonuçlar geldikçe winners içine "a" veya "b" yazılır, örn. {1:"a"}. Ağaç kendiliğinden ilerler. */
-  var winners = {1:"a", 3:"b", 4:"b", 7:"a", 8:"a", 10:"b"};
+  var winners = {};
 
   /* Karakter ikonları hazır olunca icon alanına dosya adı yazılır, örn. icon:"hinto.png". */
   var CHARS = [
@@ -522,6 +521,14 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
 
   function av(hash, fmt){ return "oyuncular/" + hash + "." + (fmt ? fmt.toLowerCase() : "webp"); }
   var TEAMS = {
+    "Marsupilami": {name:"Marsupilami", players:[]},
+    "Zengler": {name:"Zengler", players:[]},
+    "Rezil herifler": {name:"Rezil herifler", players:[]},
+    "logitech g300s": {name:"logitech g300s", players:[]},
+    "Burak'la cengo": {name:"Burak'la cengo", players:[]},
+    "Aula F75": {name:"Aula F75", players:[]},
+    "Bakiredeccaller": {name:"Bakiredeccaller", players:[]},
+    "Tensura": {name:"Tensura", players:[]},
     "my little trabzon": {name:"My Little Trabzon", players:[
       {name:"𝐃︱gony*", user:"666oilolo", img:av("4D46EBD59E9D9046ED6371BB1C73E90D")},
       {name:"Tatli Pittik", user:"poocndr", img:av("F50A59AAD51ABF9ABA9C7E07241E5F3D")}
@@ -589,28 +596,23 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   };
 
   var M = [
-    {id:1, a:"my little trabzon", b:"allahınmubarekeleri", day:"2026-11-29", time:"15:30"},
-    {id:2, a:"prokaktüs", b:"ruhi123", day:"2026-12-04", time:null, postponed:true},
-    {id:3, a:"feto", b:"çitosunoglu", day:"2026-11-29", time:"16:50"},
-    {id:4, a:"babAYAK", b:"tokengang", day:"2026-11-29", time:"18:00"},
-    {id:5, a:"karasuno", b:"van okyanusu", day:"2026-12-04", time:"18:10"},
-    {id:6, a:"exorcist", b:"zavarudo", day:"2026-12-04", time:"21:00"},
-    {id:7, a:"oneeyed", b:"cattles", day:"2026-12-04", time:"17:30"},
-    {id:8, a:"patates kızartması", b:"hamam bocekleri", day:"2026-12-04", time:"20:00"}
+    {id:1, a:"Marsupilami", b:"Zengler", day:null, time:null},
+    {id:2, a:"Rezil herifler", b:"logitech g300s", day:null, time:null},
+    {id:3, a:"Burak'la cengo", b:"Aula F75", day:null, time:null},
+    {id:4, a:"Bakiredeccaller", b:"Tensura", day:null, time:null}
   ];
-  var feeders = {9:[1,2],10:[3,4],11:[5,6],12:[7,8],13:[9,10],14:[11,12],15:[13,14]};
+  var feeders = {5:[1,2],6:[3,4],7:[5,6]};
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function pad(n){return String(n).padStart(2,"0");}
 
   function label(id){
-    if(id<=8) return id+". Maç";
-    if(id<=12) return (id-8)+". Çeyrek Final";
-    if(id<=14) return (id-12)+". Yarı Final";
+    if(id<=4) return id+". Çeyrek Final";
+    if(id<=6) return (id-4)+". Yarı Final";
     return "Final";
   }
   function teamOf(id, side){
-    if(id<=8){ var m = M[id-1]; return {n: side==="a" ? m.a : m.b}; }
+    if(id<=4){ var m = M[id-1]; return {n: side==="a" ? m.a : m.b}; }
     var f = feeders[id][side==="a"?0:1];
     var w = winners[f];
     if(w) return teamOf(f, w);
@@ -619,25 +621,27 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   function teamRow(id, side){
     var t = teamOf(id, side);
     if(t.tbd) return '<div class="t tbd"><span>'+esc(t.tbd)+'</span></div>';
-    return '<div class="t'+(winners[id]===side?' win':'')+'"><span class="tlink" role="button" tabindex="0" data-team="'+esc(t.n)+'">'+esc(t.n)+'</span></div>';
+    var hasSquad = TEAMS[t.n] && TEAMS[t.n].players && TEAMS[t.n].players.length;
+    var name = hasSquad ? '<span class="tlink" role="button" tabindex="0" data-team="'+esc(t.n)+'">'+esc(t.n)+'</span>' : '<span>'+esc(t.n)+'</span>';
+    return '<div class="t'+(winners[id]===side?' win':'')+'">'+name+'</div>';
   }
   function whenTag(m){
     var d = DAY[m.day];
+    if(!d) return "";
     if(m.postponed) return '<em class="pp">Ertelendi · '+d.short+'</em>';
     if(m.time) return '<em>'+d.short+' '+m.time+'</em>';
     return '<em>'+d.short+' '+d.sh+'</em>';
   }
   function card(id, head, fin){
-    var tag = id<=8 ? whenTag(M[id-1]) : "";
+    var tag = id<=4 ? whenTag(M[id-1]) : "";
     return '<div class="m glass'+(fin?" fin":"")+'"><div class="mh"><span>'+head+'</span>'+tag+'</div>'+teamRow(id,"a")+teamRow(id,"b")+'</div>';
   }
 
   function renderBracket(){
     var rounds = [
-      {title:"Son 16", fmt:"BO3", ids:[1,2,3,4,5,6,7,8], head:function(id){return "Maç "+id;}},
-      {title:"Çeyrek final", fmt:"BO3", ids:[9,10,11,12], head:function(id){return "ÇF "+(id-8);}},
-      {title:"Yarı final", fmt:"BO5", ids:[13,14], head:function(id){return "YF "+(id-12);}},
-      {title:"Final", fmt:"BO5", ids:[15], head:function(){return "Final";}, final:true}
+      {title:"Çeyrek final", fmt:"BO3", ids:[1,2,3,4], head:function(id){return "ÇF "+id;}},
+      {title:"Yarı final", fmt:"BO5", ids:[5,6], head:function(id){return "YF "+(id-4);}},
+      {title:"Final", fmt:"BO5", ids:[7], head:function(){return "Final";}, final:true}
     ];
     document.getElementById("bracket").innerHTML = rounds.map(function(r){
       var slots = r.ids.map(function(id, i){
@@ -649,8 +653,10 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
   }
 
   function renderDays(){
-    var subs = {"2026-11-29":"Son 16 Turu, bugün","2026-12-04":"Son 16 Turu devam ediyor","2026-12-05":"Son 16 Turu devam ediyor"};
-    document.getElementById("days").innerHTML = ["2026-11-29","2026-12-04"].map(function(day){
+    var days = [];
+    M.forEach(function(m){ if(m.day && days.indexOf(m.day)<0) days.push(m.day); });
+    days.sort();
+    document.getElementById("days").innerHTML = days.map(function(day){
       var d = DAY[day];
       var list = M.filter(function(m){return m.day===day;}).sort(function(a,b){
         return (a.time||"99:99") < (b.time||"99:99") ? -1 : 1;
@@ -660,7 +666,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
         var flag = m.postponed ? '<br><span class="flag">Haftaya ertelendi</span>' : "";
         return '<div class="row">'+tm+'<div class="vs"><small>Maç '+m.id+'</small><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.a)+'">'+esc(m.a)+'</span><wbr><i>vs</i><span class="tn tlink" role="button" tabindex="0" data-team="'+esc(m.b)+'">'+esc(m.b)+'</span>'+flag+'</div></div>';
       }).join("");
-      return '<article class="day glass"><h3>'+d.name+'</h3><p class="ds">'+d.label+' · '+subs[day]+'</p>'+rows+'</article>';
+      return '<article class="day glass"><h3>'+d.name+'</h3><p class="ds">'+d.label+' · Çeyrek Final</p>'+rows+'</article>';
     }).join("");
   }
 
