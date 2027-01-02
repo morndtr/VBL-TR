@@ -356,7 +356,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       <div class="home">
         <div>
           <img class="logo mascot" src="logo-mascot.webp" alt="VBL:TR League">
-          <p class="tag">VBL:TR League · 2v2 Turnuvası · Çeyrek Final</p>
+          <p class="tag">VBL:TR League · 2v2 Turnuvası · Yarı Final</p>
           <p class="lead">8 takım tek elemede yarışıyor. Kura çekildi, ağaç belli.</p>
           <div class="btns">
             <a class="btn" href="#kurallar" hidden>Kuralları oku</a>
@@ -375,8 +375,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
       </div>
 
       <div class="stages glass">
-        <div class="stg on"><b>Çeyrek final</b><span>BO3</span></div>
-        <div class="stg"><b>Yarı final</b><span>BO5</span></div>
+        <div class="stg"><b>Çeyrek final</b><span>BO3</span></div>
+        <div class="stg on"><b>Yarı final</b><span>BO5</span></div>
         <div class="stg"><b>Final</b><span>BO5</span></div>
       </div>
 
@@ -404,7 +404,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
 
     <!-- PROGRAM -->
     <section class="view" data-view="program" hidden>
-      <p class="eyebrow">Çeyrek Final</p>
+      <p class="eyebrow">Yarı Final</p>
       <h1 class="pt">Maç programı</h1>
       <p class="sub">Saatler Türkiye saatine göre. Saati belli olmayan maçlar belli olunca buraya eklenecek.</p>
       <div class="days" id="days"></div>
@@ -488,7 +488,8 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
 (function(){
   var TZ = "+03:00";
   var DAY = {
-    "2027-01-02": {name:"Cumartesi", short:"Cmt", label:"2 Ocak", sh:"2 Oca"}
+    "2027-01-02": {name:"Cumartesi", short:"Cmt", label:"2 Ocak", sh:"2 Oca"},
+    "2027-01-03": {name:"Pazar", short:"Paz", label:"3 Ocak", sh:"3 Oca"}
   };
 
   /* Sonuçlar geldikçe winners içine "a" veya "b" yazılır, örn. {1:"a"}. Ağaç kendiliğinden ilerler. */
@@ -597,9 +598,11 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     {id:1, a:"Marsupilami", b:"Zengler", day:"2027-01-02", time:"17:00"},
     {id:2, a:"Rezil herifler", b:"logitech g300s", day:"2027-01-02", time:"17:40"},
     {id:3, a:"Burak'la cengo", b:"Aula F75", day:"2027-01-02", time:"18:20"},
-    {id:4, a:"Bakiredeccaller", b:"Tensura", day:"2027-01-02", time:"19:00"}
+    {id:4, a:"Bakiredeccaller", b:"Tensura", day:"2027-01-02", time:"19:00"},
+    {id:5, a:"Rezil herifler", b:"Zengler", day:"2027-01-03", time:"17:20"},
+    {id:6, a:"Tensura", b:"Burak'la cengo", day:"2027-01-03", time:"18:00"}
   ];
-  var feeders = {5:[1,2],6:[3,4],7:[5,6]};
+  var feeders = {5:[2,1],6:[4,3],7:[5,6]};
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function pad(n){return String(n).padStart(2,"0");}
@@ -631,7 +634,7 @@ footer{max-width:1120px;margin:30px auto 0;padding:6px 8px;color:var(--muted);fo
     return '<em>'+d.short+' '+d.sh+'</em>';
   }
   function card(id, head, fin){
-    var tag = id<=4 ? whenTag(M[id-1]) : "";
+    var tag = M[id-1] ? whenTag(M[id-1]) : "";
     return '<div class="m glass'+(fin?" fin":"")+'"><div class="mh"><span>'+head+'</span>'+tag+'</div>'+teamRow(id,"a")+teamRow(id,"b")+'</div>';
   }
 
